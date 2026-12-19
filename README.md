@@ -1,6 +1,6 @@
 # Laravel Octane Demo
 
-A small, runnable Laravel 12 application that demonstrates what Octane actually changes:
+A small, runnable Laravel 13 application that demonstrates what Octane actually changes:
 
 - the framework boots once and is reused across requests;
 - three independent lookups run **in parallel** on Swoole task workers;
