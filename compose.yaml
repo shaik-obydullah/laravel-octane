@@ -1,0 +1,36 @@
+services:
+  octane:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: "Laravel Octane Demo"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: "${APP_KEY:-base64:UyjeiqHI9yfv/aF4Fv+IrdCPnQxhQpYcDVlWBa8c530=}"
+      APP_URL: "http://localhost:8000"
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: info
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /app/database/database.sqlite
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      OCTANE_SERVER: swoole
+    command:
+      - "--workers=4"
+      - "--task-workers=8"
+      - "--max-requests=500"
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - "-r"
+        - "exit(@file_get_contents('http://127.0.0.1:8000/up') === false ? 1 : 0);"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
